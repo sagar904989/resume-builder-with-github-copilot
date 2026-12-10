@@ -11,6 +11,6 @@
 - If requirements are ambiguous, ask questions instead of guessing.
 
 ## Conventions
-- Artifacts live in `docs/` as Markdown. Use the templates in `.github/skills/doc-templates/`.
+- Artifacts live in `docs/` as Markdown.
 - Do not write to `src/` or `tests/` before stage 5.
 - Never commit secrets. Treat resume data as PII: no real personal data in fixtures or logs.

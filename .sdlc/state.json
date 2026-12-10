@@ -1,9 +1,9 @@
 {
   "project": "resume-builder",
-  "current_stage": 2,
+  "current_stage": 3,
   "stages": {
     "1": { "name": "requirements",   "artifact": "docs/requirements.md",   "status": "approved" },
-    "2": { "name": "architecture",   "artifact": "docs/architecture.md",   "status": "pending" },
+    "2": { "name": "architecture",   "artifact": "docs/architecture.md",   "status": "approved" },
     "3": { "name": "design-review",  "artifact": "docs/design-review.md",  "status": "pending" },
     "4": { "name": "impl-plan",      "artifact": "docs/impl-plan.md",      "status": "pending" },
     "5": { "name": "implementation", "artifact": "src/",                   "status": "pending" },

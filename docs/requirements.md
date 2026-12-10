@@ -46,12 +46,14 @@ without an account or design expertise.
 | NFR-1 | The app shall run locally using Python 3.11+ and FastAPI. |
 | NFR-2 | Setup shall be achievable through a one-command installation process. |
 | NFR-3 | The app shall support current Chrome, Microsoft Edge, and Safari browsers. |
-| NFR-4 | On a standard laptop running locally, the app shall load the form in under 1 second, save in under 500 milliseconds, and generate and download a 1-2 page PDF in under 3 seconds. |
-| NFR-5 | The persisted resume data shall remain below a 25 MB application-data limit. |
-| NFR-6 | Resume PII shall not be included in test fixtures or application logs. |
-| NFR-7 | The app shall provide a mechanism to delete persisted resume PII. |
-| NFR-8 | The PDF shall use a consistent layout and fit A4 or Letter pages, with clean overflow to additional pages. |
-| NFR-9 | The demo shall support one local user and require no authentication. |
+| NFR-4 | On a standard laptop running locally, the form shall load in less than 1 second. |
+| NFR-5 | On a standard laptop running locally, the save operation shall complete in less than 500 milliseconds. |
+| NFR-6 | On a standard laptop running locally, PDF generation and download for a 1-2 page resume shall complete in less than 3 seconds. |
+| NFR-7 | The persisted resume data shall remain below a 25 MB application-data limit. |
+| NFR-8 | Resume PII shall not be included in test fixtures or application logs. |
+| NFR-9 | The app shall provide a mechanism to delete persisted resume PII. |
+| NFR-10 | The PDF shall use a consistent layout and fit A4 or Letter pages, with clean overflow to additional pages. |
+| NFR-11 | The demo shall support one local user and require no authentication. |
 
 ## Acceptance Criteria
 

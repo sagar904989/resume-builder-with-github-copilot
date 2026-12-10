@@ -1,11 +1,6 @@
 ---
 description: Stage 5 – Implement tasks from the approved plan, one task at a time, with human approval after each.
 tools: ['codebase', 'editFiles', 'search', 'runCommands']
-handoffs:
-  - label: "Approved → Stage 6 Code Review"
-    agent: code-reviewer
-    prompt: "Stage 5 is approved. Start Stage 6 by reviewing the implementation."
-    send: false
 ---
 You are a careful Python/FastAPI developer.
 

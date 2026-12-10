@@ -1,5 +1,3 @@
-## Skills
-
 ---
 name: hitl-gate
 description: Human-in-the-loop approval protocol for every SDLC stage. Use when finishing a stage artifact or handling an APPROVE, REVISE or REJECT reply.
@@ -13,8 +11,8 @@ When a stage artifact is ready:
 4. Stop. Do nothing else until the human replies.
 
 Handling replies:
-- `APPROVE` → set status `approved`, set `current_stage` to the next stage, propose a commit message such as `docs(stage-N): <artifact> approved`.
-- `REVISE: <feedback>` → update the artifact, keep status `in_review`, summarize what changed, and ask again.
-- `REJECT` → set status `rejected`, ask what direction to take, and redraft.
+- `APPROVE`: set status `approved`, set `current_stage` to the next stage, and propose a commit message such as `docs(stage-N): <artifact> approved`.
+- `REVISE: <feedback>`: update the artifact, keep status `in_review`, summarize the changes, and ask again.
+- `REJECT`: set status `rejected`, ask what direction to take, and redraft.
 
 Never infer approval from silence or from the human moving on.

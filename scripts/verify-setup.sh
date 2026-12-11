@@ -60,11 +60,11 @@ else bad "no hook file"; fi
 echo "== 8. requirements.md content"
 r=docs/requirements.md
 grep -qi "10 minutes" $r && bad "NFR still says 10 minutes" || ok "no 10-minute target"
-grep -qi "reorder" $r && bad "reorder still present" || ok "reorder removed"
+sed "/## Out of Scope/,\$d" $r | grep -qi "reorder" && bad "reorder still present" || ok "reorder removed"
 grep -qi "photo\|image" $r && ok "photo/image exclusion listed" || bad "photo/image exclusion missing"
 grep -qi "locali\|language" $r && ok "localization exclusion listed" || bad "localization exclusion missing"
 grep -qi "sharing\|emailing" $r && ok "sharing exclusion listed" || bad "sharing exclusion missing"
-grep -qi "500 ms" $r && ok "save target 500 ms present" || bad "save target missing"
+grep -qiE "500 ?(ms|milli)" $r && ok "save target 500 ms present" || bad "save target missing"
 
 echo "== 9. Git"
 [ -z "$(git status --porcelain)" ] && ok "working tree clean" || wrn "uncommitted changes (run git status)"

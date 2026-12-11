@@ -1,6 +1,6 @@
 # Resume Builder Architecture
 
-**Stage:** 2 - Architecture
+**Stage:** 2 - Architecture (revised in Stage 3)
 **Status:** approved
 **Date:** 2026-12-11
 **Approved by:** Human
@@ -92,6 +92,8 @@ Resume
 
 The JSON file stores the same data structure. Fully blank Work Experience and Education rows are omitted; partially filled rows remain and are validated as entries.
 
+The page-load state carries `saved` and `unreadable` flags to Jinja. These flags control the generic error banner and Download PDF availability. Save and Clear update both flags locally without a page reload.
+
 ## API Endpoints
 
 | Method | Endpoint | Purpose |
@@ -106,22 +108,25 @@ The JSON file stores the same data structure. Fully blank Work Experience and Ed
 
 | Request | Success | Expected errors |
 |---|---|---|
+| `GET /` | `200` for missing, readable, and unreadable files | Render an empty form plus generic error for unreadable files |
 | `GET /api/resume` | `200` with saved resume, or `200` with an empty resume for a missing file | `500` with a generic unreadable-file error |
-| `POST /api/resume` | `200` with `"Saved"` | `422` for validation field errors; `409` for an unreadable file; `500` for an atomic write failure |
+| `POST /api/resume` | `200` with `"Saved"` | `422` for validation or malformed JSON; `409` for an unreadable file; `500` for an atomic write failure |
 | `DELETE /api/resume` | `204` | `500` for a delete failure |
 | `GET /api/resume/pdf` | `200` with `resume.pdf` | `404` with `"Save your resume first"` when no saved resume exists; `409` for an unreadable file; `500` for a render failure |
 
-FastAPI's default `422` response is replaced by a small handler that returns field paths and generic fixed messages only. It never repeats submitted values or exposes PII.
+FastAPI's default `422` response is replaced by a small handler that returns `{"errors":[{"field":"...","message":"..."}]}` for Pydantic validation and malformed JSON. Field paths and fixed generic messages contain no submitted values or PII.
 
 ## Data Flows
 
 ### Save
 
 1. The browser sends the form data to `POST /api/resume`.
-2. `models.py` removes fully blank Work Experience and Education rows before Pydantic validation.
-3. Pydantic trims text, validates `EmailStr` email values, entry rules, URLs, dates, limits, and entry counts.
-4. On success, the store writes to a temporary file in the same directory and calls `os.replace`.
-5. The API returns `"Saved"`; no partial-save state is retained.
+2. `models.py` removes fully blank rows, where every text field is empty after trimming and `current=false`; a ticked current-role box alone is partial and invalid.
+3. Pydantic trims remaining text, validates `EmailStr` email values, entry rules, URLs, `YYYY-MM` dates with months `01`-`12`, limits, and entry counts.
+4. A current Work Experience entry stores `endDate=null` and ignores any posted end value. Otherwise its end date is required and cannot precede start date. Education end date is optional.
+5. On success, the store creates `data/` if missing, writes to a uniquely named temporary file in the same directory, and calls `os.replace`.
+6. After write failure or cancellation, the temporary file is removed. The existing saved file remains unchanged.
+7. The API returns `"Saved"`; no partial-save state is retained.
 
 ### Clear
 
@@ -133,8 +138,10 @@ FastAPI's default `422` response is replaced by a small handler that returns fie
 
 1. The browser calls `GET /api/resume/pdf`.
 2. The server reads only the last successfully saved resume; unsaved form edits are not included.
-3. ReportLab escapes `<`, `>`, and `&` before passing text to `Paragraph`, then creates an A4 portrait PDF with 20 mm margins, Helvetica text, fixed section order, thin heading rules, and page wrapping.
+3. ReportLab XML-escapes text and converts Summary and description newline characters to `<br/>`, then creates an A4 portrait PDF with 20 mm margins, Helvetica text, fixed section order, thin heading rules, and page wrapping.
 4. The response uses `Content-Disposition: attachment; filename="resume.pdf"` and is returned as the `resume.pdf` download.
+
+Jinja autoescape remains enabled. Saved data is embedded with `|tojson` in a `<script type="application/json">` block and is never string-concatenated into JavaScript.
 
 ## Data Flow Diagrams
 
@@ -296,7 +303,7 @@ sequenceDiagram
 |---|---|
 | Missing resume file | Return an empty resume; show no saved state |
 | Invalid Save payload | Return field-level plain-language validation errors; do not write the file |
-| Unreadable resume file | Show an empty form plus a generic error; refuse Save until Clear Resume deletes the unreadable file |
+| Unreadable resume file | An existing file is unreadable if its JSON is invalid or it fails resume-model validation. Show an empty form plus a generic error; refuse Save until Clear Resume deletes the unreadable file |
 | Clear Resume | Delete the unreadable file if it exists; reset the form |
 | PDF generation failure | Return a generic server error without exposing resume content |
 | Atomic write failure | Return a generic Save error and leave the existing saved file unchanged |

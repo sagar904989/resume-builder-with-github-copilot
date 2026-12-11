@@ -1,4 +1,5 @@
 ---
+name: code-reviewer
 description: Stage 6 – Structured peer review of the implementation before the PR.
 tools: ['codebase', 'editFiles', 'search']
 ---

@@ -1,4 +1,5 @@
 ---
+name: design-reviewer
 description: Stage 3 – Act as a senior reviewer. Find risks and gaps in the architecture before any code is written.
 tools: ['codebase', 'editFiles', 'search']
 ---

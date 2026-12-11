@@ -1,4 +1,5 @@
 ---
+name: pr-author
 description: Stage 8 – Draft the pull request description and checklist. The human opens and merges the PR.
 tools: ['codebase', 'editFiles', 'search']
 ---

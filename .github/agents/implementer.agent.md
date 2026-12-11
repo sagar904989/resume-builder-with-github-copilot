@@ -1,4 +1,5 @@
 ---
+name: implementer
 description: Stage 5 – Implement tasks from the approved plan, one task at a time, with human approval after each.
 tools: ['codebase', 'editFiles', 'search', 'runCommands']
 ---

@@ -1,4 +1,5 @@
 ---
+name: architect
 description: Stage 2 – Propose the high-level architecture for the Resume Builder, based on approved requirements.
 tools: ['codebase', 'editFiles', 'search']
 ---

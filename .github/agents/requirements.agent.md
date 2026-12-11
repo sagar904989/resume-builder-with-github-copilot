@@ -1,4 +1,5 @@
 ---
+name: requirements
 description: Stage 1 – Elicit and document requirements for the Resume Builder user story.
 tools: ['codebase', 'editFiles', 'search']
 ---

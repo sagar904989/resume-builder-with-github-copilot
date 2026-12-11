@@ -64,7 +64,7 @@ grep -qi "reorder" $r && bad "reorder still present" || ok "reorder removed"
 grep -qi "photo\|image" $r && ok "photo/image exclusion listed" || bad "photo/image exclusion missing"
 grep -qi "locali\|language" $r && ok "localization exclusion listed" || bad "localization exclusion missing"
 grep -qi "sharing\|emailing" $r && ok "sharing exclusion listed" || bad "sharing exclusion missing"
-grep -qiE "500 ?(ms|milli)" $r && ok "save target 500 ms present" || bad "save target missing"
+grep -qi "500 ms" $r && ok "save target 500 ms present" || bad "save target missing"
 
 echo "== 9. Git"
 [ -z "$(git status --porcelain)" ] && ok "working tree clean" || wrn "uncommitted changes (run git status)"
@@ -73,3 +73,4 @@ git ls-files --error-unmatch .env >/dev/null 2>&1 && bad ".env is tracked" || ok
 echo
 echo "RESULT: $pass passed, $fail failed, $warn warnings"
 [ $fail -eq 0 ] && echo "Ready for the next stage." || echo "Fix the FAIL lines first."
+

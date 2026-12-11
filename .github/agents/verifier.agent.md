@@ -1,4 +1,5 @@
 ---
+name: verifier
 description: Stage 7 – Run tests, lint and a manual smoke check, then record the evidence.
 tools: ['codebase', 'editFiles', 'search', 'runCommands']
 ---

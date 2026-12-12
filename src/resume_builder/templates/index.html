@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Builder</title>
+</head>
+<body>
+  <main>
+    <h1>Resume Builder</h1>
+    {% if unreadable %}
+    <p id="resume-error" role="alert">The saved resume could not be read.</p>
+    {% elif saved %}
+    <p id="saved-message">Saved resume restored.</p>
+    {% endif %}
+
+    <form id="resume-form" novalidate>
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label for="name">Name</label>
+        <input id="name" name="personalInfo.name" type="text" maxlength="100" required
+               value="{{ resume.personalInfo.name if resume and resume.personalInfo.name is defined else '' }}">
+        <span class="field-error" data-error-for="personalInfo.name"></span>
+
+        <label for="email">Email</label>
+        <input id="email" name="personalInfo.email" type="email" maxlength="254" required
+               value="{{ resume.personalInfo.email if resume and resume.personalInfo.email is defined else '' }}">
+        <span class="field-error" data-error-for="personalInfo.email"></span>
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="personalInfo.phone" type="tel" maxlength="30"
+               value="{{ resume.personalInfo.phone if resume and resume.personalInfo.phone is defined and resume.personalInfo.phone else '' }}">
+
+        <label for="location">Location</label>
+        <input id="location" name="personalInfo.location" type="text" maxlength="100"
+               value="{{ resume.personalInfo.location if resume and resume.personalInfo.location is defined and resume.personalInfo.location else '' }}">
+
+        <label for="linkedin">LinkedIn</label>
+        <input id="linkedin" name="personalInfo.linkedin" type="url" maxlength="2048"
+               value="{{ resume.personalInfo.linkedin if resume and resume.personalInfo.linkedin is defined and resume.personalInfo.linkedin else '' }}">
+
+        <label for="website">Website</label>
+        <input id="website" name="personalInfo.website" type="url" maxlength="2048"
+               value="{{ resume.personalInfo.website if resume and resume.personalInfo.website is defined and resume.personalInfo.website else '' }}">
+      </fieldset>
+
+      <fieldset>
+        <legend>Summary</legend>
+        <label for="summary">Summary</label>
+        <textarea id="summary" name="summary" maxlength="2000">{{ resume.summary if resume and resume.summary else '' }}</textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Skills</legend>
+        <label for="skills">Skills</label>
+        <textarea id="skills" name="skills" maxlength="1000">{{ resume.skills if resume and resume.skills else '' }}</textarea>
+      </fieldset>
+
+      <fieldset id="experience-section">
+        <legend>Work Experience</legend>
+        <div id="experience-rows">
+          {% set experience_rows = resume.experience if resume and resume.experience else [none] %}
+          {% for entry in experience_rows %}
+          <div class="entry-row experience-row">
+            <label for="experience-company-{{ loop.index0 }}">Company</label>
+            <input id="experience-company-{{ loop.index0 }}" name="experience[{{ loop.index0 }}].company" type="text" maxlength="100"
+                   value="{{ entry.company if entry else '' }}">
+
+            <label for="experience-title-{{ loop.index0 }}">Title</label>
+            <input id="experience-title-{{ loop.index0 }}" name="experience[{{ loop.index0 }}].title" type="text" maxlength="100"
+                   value="{{ entry.title if entry else '' }}">
+
+            <label for="experience-start-{{ loop.index0 }}">Start date</label>
+            <input id="experience-start-{{ loop.index0 }}" name="experience[{{ loop.index0 }}].startDate" type="month"
+                   value="{{ entry.startDate if entry and entry.startDate is defined else '' }}">
+
+            <label for="experience-end-{{ loop.index0 }}">End date</label>
+            <input id="experience-end-{{ loop.index0 }}" name="experience[{{ loop.index0 }}].endDate" type="month"
+                   value="{{ entry.endDate if entry and entry.endDate is defined and entry.endDate else '' }}">
+
+            <label>
+              <input class="current-role" name="experience[{{ loop.index0 }}].current" type="checkbox"
+                     {% if entry and entry.current %}checked{% endif %}>
+              I currently work here
+            </label>
+
+            <label for="experience-description-{{ loop.index0 }}">Description</label>
+            <textarea id="experience-description-{{ loop.index0 }}" name="experience[{{ loop.index0 }}].description" maxlength="2000">{{ entry.description if entry and entry.description else '' }}</textarea>
+
+            <button type="button" class="remove-entry">Remove</button>
+          </div>
+          {% endfor %}
+        </div>
+        <button type="button" id="add-experience">Add Work Experience</button>
+      </fieldset>
+
+      <fieldset id="education-section">
+        <legend>Education</legend>
+        <div id="education-rows">
+          {% set education_rows = resume.education if resume and resume.education else [none] %}
+          {% for entry in education_rows %}
+          <div class="entry-row education-row">
+            <label for="education-institution-{{ loop.index0 }}">Institution</label>
+            <input id="education-institution-{{ loop.index0 }}" name="education[{{ loop.index0 }}].institution" type="text" maxlength="100"
+                   value="{{ entry.institution if entry else '' }}">
+
+            <label for="education-degree-{{ loop.index0 }}">Degree</label>
+            <input id="education-degree-{{ loop.index0 }}" name="education[{{ loop.index0 }}].degree" type="text" maxlength="100"
+                   value="{{ entry.degree if entry else '' }}">
+
+            <label for="education-field-{{ loop.index0 }}">Field of study</label>
+            <input id="education-field-{{ loop.index0 }}" name="education[{{ loop.index0 }}].fieldOfStudy" type="text" maxlength="100"
+                   value="{{ entry.fieldOfStudy if entry and entry.fieldOfStudy is defined and entry.fieldOfStudy else '' }}">
+
+            <label for="education-start-{{ loop.index0 }}">Start date</label>
+            <input id="education-start-{{ loop.index0 }}" name="education[{{ loop.index0 }}].startDate" type="month"
+                   value="{{ entry.startDate if entry and entry.startDate is defined else '' }}">
+
+            <label for="education-end-{{ loop.index0 }}">End date</label>
+            <input id="education-end-{{ loop.index0 }}" name="education[{{ loop.index0 }}].endDate" type="month"
+                   value="{{ entry.endDate if entry and entry.endDate is defined and entry.endDate else '' }}">
+
+            <button type="button" class="remove-entry">Remove</button>
+          </div>
+          {% endfor %}
+        </div>
+        <button type="button" id="add-education">Add Education</button>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="save-resume">Save</button>
+        <button type="button" id="clear-resume">Clear Resume</button>
+        <a id="download-pdf"
+           href="/api/resume/pdf"
+           {% if not saved or unreadable %}aria-disabled="true" tabindex="-1"{% endif %}>
+          Download PDF
+        </a>
+      </div>
+      <p id="save-status" role="status"></p>
+    </form>
+  </main>
+  <script type="application/json" id="saved-resume">{{ resume | tojson if resume else 'null' }}</script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

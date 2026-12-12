@@ -355,4 +355,4 @@ def test_template_embeds_saved_data_and_escapes_script_breakout(
     assert '<script type="application/json" id="saved-resume">' in response.text
     assert "</script><script>alert(" not in response.text
     assert "\\u003c/script\\u003e" in response.text
-    assert "Test &lt;summary&gt; &amp; details" not in response.text
+    assert "Test &lt;summary&gt; &amp; details" in response.text

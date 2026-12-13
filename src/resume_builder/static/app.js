@@ -75,6 +75,10 @@
         input.value = "";
       }
     });
+    const endInput = row.querySelector('[name$=".endDate"]');
+    if (endInput) {
+      endInput.disabled = false;
+    }
   }
 
   function removeRow(row, sectionName) {
@@ -237,9 +241,62 @@
     };
   }
 
+  function validateRequiredFields() {
+    const errors = [];
+    const personalFields = [
+      ["personalInfo.name", "name"],
+      ["personalInfo.email", "email"]
+    ];
+    personalFields.forEach(function (item) {
+      const field = item[0];
+      const input = document.getElementById(item[1]);
+      if (!input.value.trim()) {
+        errors.push({field: field, message: "This field is required"});
+      }
+    });
+
+    ["experience", "education"].forEach(function (sectionName) {
+      document
+        .querySelectorAll("#" + sectionName + "-rows .entry-row")
+        .forEach(function (row, index) {
+          const fields = sectionName === "experience"
+            ? ["company", "title", "startDate"]
+            : ["institution", "degree", "startDate"];
+          const hasValue = Array.from(
+            row.querySelectorAll("input, textarea")
+          ).some(function (input) {
+            return input.type === "checkbox"
+              ? input.checked
+              : input.value.trim() !== "";
+          });
+          if (!hasValue) {
+            return;
+          }
+          fields.forEach(function (fieldName) {
+            const input = row.querySelector('[name$=".' + fieldName + '"]');
+            if (!input.value.trim()) {
+              errors.push({
+                field: sectionName + "." + index + "." + fieldName,
+                message: "This field is required"
+              });
+            }
+          });
+        });
+    });
+    return errors;
+  }
+
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearErrors();
+    const requiredErrors = validateRequiredFields();
+    if (requiredErrors.length > 0) {
+      requiredErrors.forEach(function (error) {
+        showError(error.field, error.message);
+      });
+      setStatus("Resume not saved.");
+      return;
+    }
     setStatus("Saving...");
 
     try {
@@ -287,7 +344,15 @@
       }
 
       form.reset();
-      document.querySelectorAll(".entry-row").forEach(resetRow);
+      ["experience", "education"].forEach(function (sectionName) {
+        const container = document.getElementById(sectionName + "-rows");
+        const rows = Array.from(container.querySelectorAll(".entry-row"));
+        rows.slice(1).forEach(function (row) {
+          row.remove();
+        });
+        resetRow(container.querySelector(".entry-row"));
+        reindexRows(sectionName);
+      });
       clearErrors();
       setStatus("Resume cleared.");
       if (downloadLink) {

@@ -9,6 +9,6 @@
     "5": { "name": "implementation", "artifact": "src/",                   "status": "approved" },
     "6": { "name": "review",         "artifact": "docs/code-review.md",    "status": "approved" },
     "7": { "name": "verify",         "artifact": "docs/verification.md",   "status": "approved" },
-    "8": { "name": "pr",             "artifact": "docs/pr-description.md", "status": "pending" }
+    "8": { "name": "pr",             "artifact": "docs/pr-description.md", "status": "approved" }
   }
 }

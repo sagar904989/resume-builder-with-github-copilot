@@ -111,6 +111,9 @@
       return;
     }
     const endInput = row.querySelector('[name$=".endDate"]');
+    if (!endInput) {
+      return;
+    }
 
     function updateEndDate() {
       if (checkbox.checked) {
